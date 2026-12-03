@@ -14,6 +14,12 @@ from utils.carga import (
 )
 
 
+def _n(valor: float) -> str:
+    """Número en formato colombiano con máximo 2 decimales: 1.250,5"""
+    texto = f"{valor:,.2f}".rstrip("0").rstrip(".")
+    return texto.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def resumen_nulos(df: pd.DataFrame) -> pd.DataFrame:
     tabla = pd.DataFrame(
         {
@@ -92,7 +98,7 @@ def sugerencias(df: pd.DataFrame) -> list[tuple[str, str]]:
 
     atip = resumen_atipicos(df)
     for _, fila in atip[atip["atípicos"] > 0].iterrows() if not atip.empty else []:
-        msgs.append(("info", f"**{fila['columna']}** tiene {fila['atípicos']} valores atípicos (rango normal ≈ {fila['límite inferior']} a {fila['límite superior']}; máximo {fila['máximo']}) → revísalos en *Limpieza › Valores atípicos*."))
+        msgs.append(("info", f"**{fila['columna']}** tiene {fila['atípicos']} valores atípicos (rango normal ≈ {_n(fila['límite inferior'])} a {_n(fila['límite superior'])}; máximo {_n(fila['máximo'])}) → revísalos en *Limpieza › Valores atípicos*."))
 
     if not msgs:
         msgs.append(("info", "No se detectaron problemas evidentes. ¡Datos en buen estado!"))

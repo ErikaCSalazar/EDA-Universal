@@ -34,7 +34,8 @@ dashboard-csv-universal/
 │   ├── carga.py            ← lee CSV/Excel y detecta el tipo de cada columna
 │   ├── diagnostico.py      ← nulos, duplicados, atípicos y sugerencias
 │   ├── limpieza.py         ← operaciones de limpieza (generan código pandas)
-│   └── graficos.py         ← estilo y constructor de gráficos (genera código Plotly)
+│   ├── graficos.py         ← estilo y constructor de gráficos (genera código Plotly)
+│   └── reporte_pdf.py      ← reporte PDF del análisis exploratorio
 ├── datasets/               ← 4 datasets "sucios" para practicar
 ├── requirements.txt
 └── .devcontainer/          ← configuración de Codespaces
@@ -55,7 +56,7 @@ Por eso, al final puedes descargar un script `.py` que repite toda tu limpieza e
 | 🔎 **Explorar** | Tabla con búsqueda y orden, **tabla dinámica** (agrupar), conteo de valores y estadísticas. |
 | 📊 **Dashboard** | KPIs configurables y gráficos que se adaptan a tus columnas: tiempo, categorías, distribución y correlación. |
 | 🎨 **Constructor** | 10 tipos de gráfico. Eliges las columnas y ves el código Python del gráfico. |
-| 💾 **Exportar** | CSV limpio, CSV filtrado, Excel con reporte de calidad y el script de limpieza. |
+| 💾 **Exportar** | **Reporte PDF del EDA**, CSV limpio, CSV filtrado, Excel con reporte de calidad y el script de limpieza. |
 
 Los **filtros** de la barra lateral se crean solos según el tipo de cada columna y afectan las pestañas
 Explorar, Dashboard y Constructor.
@@ -64,8 +65,15 @@ Explorar, Dashboard y Constructor.
 
 ## 🎯 Ejercicio de la sesión
 
+### Antes de empezar: consigue los datasets
+Los archivos de práctica están en la carpeta `datasets/` del repositorio. Descárgalos a tu computador:
+- **Desde GitHub:** abre el archivo → botón **Download raw file** (⬇️).
+- **Desde Codespaces:** clic derecho sobre el archivo en el explorador → **Download…**
+
+Luego, en la barra lateral del dashboard, usa **Archivo CSV, TXT o Excel → Browse files** para subirlo.
+
 ### Misión 0 · Calentamiento (10 min)
-1. Elige **Usar un dataset de ejemplo → `ventas_tienda.csv`**.
+1. Sube el archivo **`ventas_tienda.csv`**.
 2. En 📋 Resumen responde: ¿qué separador y codificación detectó la app? ¿Cuántas filas y columnas tiene?
 3. Abre 🩺 Diagnóstico y anota los **3 problemas** que te parezcan más graves.
 
@@ -88,7 +96,7 @@ Limpia **a mano** (sin el botón automático) y anota en tu cuaderno cada paso:
 - Crea con 🎨 Constructor un gráfico que muestre algo interesante y escribe una conclusión.
 
 ### Misión 2 · Notas de estudiantes (`estudiantes_notas.csv`, 20 min)
-Ahora prueba primero **⚡ Limpieza automática** y luego revisa el 📜 Historial.
+Sube el archivo y prueba primero **⚡ Limpieza automática** y luego revisa el 📜 Historial.
 - ¿Qué corrigió sola la app? ¿Qué **no** corrigió?
 - La nota máxima es 5,0. ¿Hay notas imposibles?
 - `genero` tiene `F`, `Femenino`, `M`, `Masculino`… unifícalo.
@@ -110,14 +118,14 @@ Este archivo viene separado por **tabulaciones**: observa que la app lo detecta 
 
 ### Misión 5 · Tu propio dataset (reto libre)
 Descarga un CSV de [datos.gov.co](https://www.datos.gov.co) o [Kaggle](https://www.kaggle.com/datasets),
-súbelo con **Subir mi archivo** y construye un dashboard con **3 hallazgos** explicados.
+súbelo al dashboard y construye un análisis con **3 hallazgos** explicados.
 
 ---
 
 ## 📦 Entregable
-1. El **script de limpieza** (`limpieza_*.py`) descargado desde 💾 Exportar.
-2. El **Excel con reporte** (datos limpios + calidad + pasos).
-3. Un párrafo con 3 hallazgos y las capturas de los gráficos que los respaldan.
+1. El **reporte PDF del EDA** (💾 Exportar → 📑 Generar reporte PDF), con los gráficos y los pasos de limpieza.
+2. El **script de limpieza** (`limpieza_*.py`) descargado desde 💾 Exportar.
+3. Un párrafo con 3 hallazgos y las capturas de los gráficos del 🎨 Constructor que los respaldan.
 
 ---
 

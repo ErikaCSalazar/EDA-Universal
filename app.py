@@ -16,14 +16,12 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from utils import carga, diagnostico, graficos, limpieza
+from utils import carga, diagnostico, graficos, limpieza, reporte_pdf
 from utils.carga import (
     BOOLEANA, CATEGORICA, FECHA, IDENTIFICADOR, NUMERICA, TEXTO,
     columnas_por_tipo, detectar_tipo, es_texto,
 )
 from utils.graficos import AGREGACIONES, CONTEO, FRECUENCIAS, estilo
-
-CARPETA_EJEMPLOS = Path(__file__).parent / "datasets"
 
 st.set_page_config(page_title="Dashboard EDA universal", page_icon="📊", layout="wide")
 
@@ -49,11 +47,6 @@ st.markdown(
     }
     .encabezado h1 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.7rem); font-weight: 800; color: white; }
     .encabezado p { max-width: 900px; margin: .6rem 0 0; color: rgba(255,255,255,.85); }
-    .etiqueta {
-        display: inline-block; padding: .3rem .7rem; margin-bottom: .7rem; border-radius: 999px;
-        background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22);
-        font-size: .72rem; font-weight: 700; letter-spacing: .04em;
-    }
     div[data-testid="stMetric"] {
         background: rgba(255,255,255,.96); border: 1px solid #e2e8f0; border-radius: 18px;
         padding: .9rem 1rem; box-shadow: 0 9px 26px rgba(15,23,42,.06);
@@ -147,11 +140,7 @@ def reiniciar() -> None:
 # Barra lateral: fuente de datos
 # ============================================================================
 st.sidebar.markdown("## 📂 Fuente de datos")
-modo = st.sidebar.radio(
-    "¿De dónde vienen los datos?",
-    ["Subir mi archivo", "Usar un dataset de ejemplo"],
-    label_visibility="collapsed",
-)
+archivo = st.sidebar.file_uploader("Archivo CSV, TXT o Excel", type=["csv", "txt", "tsv", "xlsx", "xls"])
 
 with st.sidebar.expander("⚙️ Opciones de lectura"):
     sep_txt = st.selectbox("Separador", list(carga.SEPARADORES))
@@ -160,21 +149,11 @@ with st.sidebar.expander("⚙️ Opciones de lectura"):
 sep = carga.SEPARADORES[sep_txt]
 cod = None if cod_txt == "Automática" else cod_txt
 
-contenido, nombre = None, None
-if modo == "Subir mi archivo":
-    archivo = st.sidebar.file_uploader("Archivo CSV, TXT o Excel", type=["csv", "txt", "tsv", "xlsx", "xls"])
-    if archivo is not None:
-        contenido, nombre = archivo.getvalue(), archivo.name
-else:
-    ejemplos = sorted(p.name for p in CARPETA_EJEMPLOS.glob("*.csv"))
-    if ejemplos:
-        nombre = st.sidebar.selectbox("Dataset de ejemplo", ejemplos)
-        contenido = (CARPETA_EJEMPLOS / nombre).read_bytes()
+contenido, nombre = (archivo.getvalue(), archivo.name) if archivo is not None else (None, None)
 
 st.markdown(
     """
     <div class="encabezado">
-        <div class="etiqueta">ANÁLISIS EXPLORATORIO DE DATOS · CUALQUIER CSV</div>
         <h1>📊 Dashboard EDA universal</h1>
         <p>Carga un archivo, diagnostica su calidad, límpialo paso a paso viendo el código
         pandas de cada acción y explóralo con filtros, tablas dinámicas y gráficos interactivos.</p>
@@ -184,7 +163,7 @@ st.markdown(
 )
 
 if contenido is None:
-    st.info("👈 Sube un archivo CSV o Excel en la barra lateral, o elige un dataset de ejemplo.")
+    st.info("👈 Sube un archivo CSV o Excel en la barra lateral para comenzar.")
     st.markdown(
         """
         **¿Qué puedes hacer aquí?**
@@ -193,7 +172,9 @@ if contenido is None:
         3. 🧹 **Limpieza**: corregir los problemas con un clic o paso a paso.
         4. 🔎 **Explorar**: filtrar, ordenar y agrupar como en una tabla dinámica.
         5. 📊 **Dashboard** y 🎨 **Constructor**: crear gráficos interactivos.
-        6. 💾 **Exportar**: descargar los datos limpios y el script de Python.
+        6. 💾 **Exportar**: descargar los datos limpios, el reporte PDF y el script de Python.
+
+        ¿Necesitas datos para practicar? Usa los archivos de la carpeta `datasets/` del repositorio.
         """
     )
     st.stop()
@@ -980,6 +961,37 @@ with tab_export:
                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
     script = limpieza.script_completo(info.codigo(), historial)
     x4.download_button("🐍 Script de limpieza (.py)", script, f"limpieza_{base}.py", "text/x-python", width="stretch")
+
+    st.markdown("#### 📑 Reporte PDF del análisis exploratorio")
+    with st.container(border=True):
+        st.caption("Incluye resumen, tipos de columna, hallazgos de calidad, estadísticas, gráficos "
+                   "de distribución, categorías, correlación, evolución en el tiempo y los pasos de limpieza.")
+        p1, p2, p3 = st.columns(3)
+        base_pdf = p1.radio("Datos del reporte", ["Datos limpios completos", "Datos filtrados"], key="pdf_base",
+                            disabled=len(filtrado) == len(df))
+        con_graficos = p2.checkbox("Incluir gráficos", True, key="pdf_graf")
+        con_codigo = p3.checkbox("Incluir código de la limpieza", True, key="pdf_cod")
+        firma_pdf = (st.session_state.fuente_id, len(historial), df.shape, len(filtrado), base_pdf,
+                     con_graficos, con_codigo)
+        if st.button("📑 Generar reporte PDF", type="primary"):
+            usar_filtro = base_pdf == "Datos filtrados" and len(filtrado) != len(df)
+            lectura = ("Excel" if info.es_excel else
+                       f"Separador: {carga.NOMBRES_SEPARADOR.get(info.separador, info.separador)} · "
+                       f"codificación: {info.codificacion}")
+            with st.spinner("Creando el PDF…"):
+                try:
+                    st.session_state.pdf_firma = firma_pdf
+                    st.session_state.pdf = reporte_pdf.generar_pdf(
+                        original, filtrado if usar_filtro else df, historial, info.nombre, lectura,
+                        con_graficos, con_codigo,
+                        nota_filtros=(f"Análisis sobre {fmt(len(filtrado))} registros filtrados "
+                                      f"de {fmt(len(df))}." if usar_filtro else ""),
+                    )
+                except Exception as exc:
+                    st.error(f"No se pudo generar el PDF: {exc}")
+        if st.session_state.get("pdf") and st.session_state.get("pdf_firma") == firma_pdf:
+            st.download_button("⬇️ Descargar reporte PDF", st.session_state.pdf, f"reporte_eda_{base}.pdf",
+                               "application/pdf", width="stretch")
 
     st.markdown("#### Comparación antes y después")
     k = st.columns(4)
