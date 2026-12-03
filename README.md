@@ -29,6 +29,7 @@ streamlit run app.py
 
 ```
 dashboard-csv-universal/
+├── tema.py                 ← 🎨 colores, fuente y textos (¡empieza por aquí!)
 ├── app.py                  ← la interfaz (pestañas, filtros, botones)
 ├── utils/
 │   ├── carga.py            ← lee CSV/Excel y detecta el tipo de cada columna
@@ -43,6 +44,42 @@ dashboard-csv-universal/
 
 **Idea clave:** cada acción de limpieza **genera código pandas** y la app **ejecuta ese mismo código**.
 Por eso, al final puedes descargar un script `.py` que repite toda tu limpieza en Colab o en cualquier computador.
+
+---
+
+## 🎨 Personaliza el diseño con `tema.py` (con ChatGPT gratis)
+
+Todo lo visual está en **un solo archivo corto: `tema.py`**. No necesitas tocar `app.py`.
+Ahí cambias el título, el emoji, la fuente, los colores del fondo, del encabezado, de las tarjetas,
+de los botones y de los gráficos, las esquinas redondeadas y hasta el **modo oscuro**.
+
+1. Abre `tema.py` y copia **todo** su contenido.
+2. Entra a [chatgpt.com](https://chatgpt.com) y pega este mensaje (cambia la parte entre corchetes):
+
+```text
+Eres mi asistente de diseño. Te paso el archivo tema.py de mi dashboard hecho en Streamlit.
+Quiero este estilo: [describe tu idea, ej.: "tema oscuro con verde neón, fuente Poppins,
+título 'Mi análisis de ventas' con el emoji 🛒"].
+
+Reglas:
+- Cambia SOLO los valores que están a la derecha del "=". No borres ni renombres variables.
+- Usa colores en formato hexadecimal ("#RRGGBB") y fuentes que existan en Google Fonts.
+- La PALETA debe tener 8 colores que se distingan bien entre sí.
+- Si usas MODO_OSCURO = True, el fondo y las tarjetas deben ser oscuros y el texto claro.
+- Devuélveme el archivo tema.py COMPLETO en un solo bloque de código y, debajo,
+  una lista corta de lo que cambiaste.
+
+Este es mi tema.py:
+[pega aquí el contenido de tema.py]
+```
+
+3. Copia la respuesta, reemplaza todo el contenido de `tema.py`, guarda con **Ctrl + S**
+   y mira el dashboard: se actualiza solo (si no, recarga la página).
+4. ¿Algo salió mal? Pégale a ChatGPT el mensaje de error rojo y pídele que lo corrija,
+   o vuelve a copiar `tema.py` desde GitHub.
+
+**Retos de diseño:** 🌙 un tema oscuro · 🏫 los colores de tu colegio o equipo favorito ·
+♿ un tema de alto contraste fácil de leer · 🎨 una paleta de gráficos en tonos pastel.
 
 ---
 

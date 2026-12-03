@@ -30,7 +30,8 @@ from reportlab.platypus import (  # noqa: E402
 
 from utils import diagnostico  # noqa: E402
 from utils.carga import BOOLEANA, CATEGORICA, IDENTIFICADOR, VACIA, detectar_tipo  # noqa: E402
-from utils.graficos import PALETA  # noqa: E402
+import tema  # noqa: E402
+from utils.graficos import DIVERGENTE, PALETA  # noqa: E402
 
 # ---------------------------------------------------------------- Fuentes
 _FUENTES = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
@@ -39,10 +40,11 @@ pdfmetrics.registerFont(TTFont("DejaVu-Bold", str(_FUENTES / "DejaVuSans-Bold.tt
 pdfmetrics.registerFont(TTFont("DejaVuMono", str(_FUENTES / "DejaVuSansMono.ttf")))
 pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu-Bold")
 
-AZUL_OSCURO = colors.HexColor("#0f172a")
-AZUL = colors.HexColor("#1d4ed8")
-GRIS = colors.HexColor("#64748b")
-BORDE = colors.HexColor("#e2e8f0")
+# Colores tomados de tema.py
+AZUL_OSCURO = colors.HexColor(tema.COLOR_TITULOS)
+AZUL = colors.HexColor(tema.COLOR_PRINCIPAL)
+GRIS = colors.HexColor(tema.COLOR_TEXTO_SECUNDARIO)
+BORDE = colors.HexColor(tema.COLOR_BORDES)
 FONDO = colors.HexColor("#f1f5f9")
 
 E = {
@@ -194,7 +196,7 @@ def grafico_correlacion(df: pd.DataFrame, columnas: list[str]):
     n = len(corr)
     fig, ax = plt.subplots(figsize=(min(7.5, 1.0 + 0.75 * n), min(6.5, 0.8 + 0.65 * n)))
     mapa = matplotlib.colors.LinearSegmentedColormap.from_list(
-        "div", ["#ec4647", "#f4a3a3", "#efefef", "#9dc8f7", "#257de0"])
+        "div", DIVERGENTE)
     im = ax.imshow(corr.values, cmap=mapa, vmin=-1, vmax=1)
     etiquetas = [corto(c, 16) for c in corr.columns]
     ax.set_xticks(range(n), etiquetas, rotation=40, ha="right", fontsize=7)
@@ -249,7 +251,7 @@ def generar_pdf(
 
     doc = SimpleDocTemplate(buffer, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm,
                             topMargin=1.6 * cm, bottomMargin=2 * cm,
-                            title=f"Reporte EDA - {nombre_archivo}", author="Dashboard EDA universal")
+                            title=f"Reporte EDA - {nombre_archivo}", author=tema.TITULO)
     h: list = []
     contador = iter(range(1, 20))
 

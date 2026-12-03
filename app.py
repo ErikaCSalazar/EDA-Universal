@@ -16,6 +16,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import tema
 from utils import carga, diagnostico, graficos, limpieza, reporte_pdf
 from utils.carga import (
     BOOLEANA, CATEGORICA, FECHA, IDENTIFICADOR, NUMERICA, TEXTO,
@@ -23,41 +24,62 @@ from utils.carga import (
 )
 from utils.graficos import AGREGACIONES, CONTEO, FRECUENCIAS, estilo
 
-st.set_page_config(page_title="Dashboard EDA universal", page_icon="📊", layout="wide")
+# Colores base de Streamlit (botones, sliders, cajas de texto), tomados de tema.py
+for _opcion, _valor in {
+    "theme.base": "dark" if tema.MODO_OSCURO else "light",
+    "theme.primaryColor": tema.COLOR_PRINCIPAL,
+    "theme.backgroundColor": tema.COLOR_FONDO,
+    "theme.secondaryBackgroundColor": tema.COLOR_TARJETAS,
+    "theme.textColor": tema.COLOR_TEXTO,
+}.items():
+    try:
+        st._config.set_option(_opcion, _valor)
+    except Exception:
+        pass
+st.set_page_config(page_title=tema.TITULO, page_icon=tema.ICONO, layout="wide")
 
 # ============================================================================
-# Estilos
+# Estilos (los colores y textos se editan en tema.py, no aquí)
 # ============================================================================
+_SOMBRA_TARJETA = "0 9px 26px rgba(15,23,42,.06)" if tema.SOMBRAS else "none"
+_SOMBRA_ENCABEZADO = "0 22px 50px rgba(15, 23, 42, 0.18)" if tema.SOMBRAS else "none"
+_FUENTE_URL = tema.FUENTE.strip().replace(" ", "+")
 st.markdown(
-    """
+    f"""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    html, body, [class*="css"] { font-family: "Inter", sans-serif; }
-    .stApp {
-        background:
-            radial-gradient(circle at 8% 0%, rgba(37, 99, 235, 0.08), transparent 27%),
-            radial-gradient(circle at 95% 3%, rgba(124, 58, 237, 0.08), transparent 25%),
-            #f7f9fc;
-    }
-    .main .block-container { max-width: 1450px; padding-top: 1.4rem; }
-    .encabezado {
-        border-radius: 24px; padding: 1.8rem 2.2rem; color: white; margin-bottom: 1rem;
-        background: linear-gradient(125deg, #0f172a, #1d4ed8 58%, #6d28d9);
-        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.18);
-    }
-    .encabezado h1 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.7rem); font-weight: 800; color: white; }
-    .encabezado p { max-width: 900px; margin: .6rem 0 0; color: rgba(255,255,255,.85); }
-    div[data-testid="stMetric"] {
-        background: rgba(255,255,255,.96); border: 1px solid #e2e8f0; border-radius: 18px;
-        padding: .9rem 1rem; box-shadow: 0 9px 26px rgba(15,23,42,.06);
-    }
-    div[data-testid="stPlotlyChart"] {
-        background: rgba(255,255,255,.97); border: 1px solid #e2e8f0; border-radius: 20px;
-        padding: .5rem; box-shadow: 0 10px 30px rgba(15,23,42,.05);
-    }
-    .titulo-seccion { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin: .6rem 0 .1rem; }
-    .desc-seccion { color: #64748b; margin-bottom: .9rem; }
-    [data-testid="stSidebar"] { background: #ffffff; border-right: 1px solid #e2e8f0; }
+    @import url('https://fonts.googleapis.com/css2?family={_FUENTE_URL}:wght@400;500;600;700;800&display=swap');
+    html, body, .stApp,
+    .stApp *:not([data-testid="stIconMaterial"]):not([class*="material"]):not(code):not(pre):not(pre *) {{
+        font-family: "{tema.FUENTE}", sans-serif;
+    }}
+    .stApp {{ background: {tema.COLOR_FONDO}; }}
+    .main .block-container {{ max-width: 1450px; padding-top: 1.4rem; }}
+    .encabezado {{
+        border-radius: {tema.REDONDEO + 6}px; padding: 1.8rem 2.2rem; color: {tema.ENCABEZADO_COLOR_TEXTO};
+        margin-bottom: 1rem;
+        background: linear-gradient(125deg, {tema.ENCABEZADO_COLOR_1}, {tema.ENCABEZADO_COLOR_2} 58%, {tema.ENCABEZADO_COLOR_3});
+        box-shadow: {_SOMBRA_ENCABEZADO};
+    }}
+    .encabezado h1 {{ margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.7rem); font-weight: 800;
+                      color: {tema.ENCABEZADO_COLOR_TEXTO}; }}
+    .encabezado p {{ max-width: 900px; margin: .6rem 0 0; color: {tema.ENCABEZADO_COLOR_TEXTO}; opacity: .88; }}
+    div[data-testid="stMetric"] {{
+        background: {tema.COLOR_TARJETAS}; border: 1px solid {tema.COLOR_BORDES}; border-radius: {tema.REDONDEO}px;
+        padding: .9rem 1rem; box-shadow: {_SOMBRA_TARJETA};
+    }}
+    div[data-testid="stPlotlyChart"] {{
+        background: {tema.COLOR_TARJETAS}; border: 1px solid {tema.COLOR_BORDES}; border-radius: {tema.REDONDEO + 2}px;
+        padding: .5rem; box-shadow: {_SOMBRA_TARJETA};
+    }}
+    .titulo-seccion {{ font-size: 1.3rem; font-weight: 800; color: {tema.COLOR_TITULOS}; margin: .6rem 0 .1rem; }}
+    .desc-seccion {{ color: {tema.COLOR_TEXTO_SECUNDARIO}; margin-bottom: .9rem; }}
+    [data-testid="stSidebar"] {{ background: {tema.COLOR_TARJETAS}; border-right: 1px solid {tema.COLOR_BORDES}; }}
+    .stButton > button[kind="primary"], .stDownloadButton > button {{
+        background: {tema.COLOR_PRINCIPAL}; border-color: {tema.COLOR_PRINCIPAL}; color: white;
+    }}
+    .stTabs [aria-selected="true"] {{ color: {tema.COLOR_PRINCIPAL}; }}
+    .stTabs [data-baseweb="tab-highlight"] {{ background-color: {tema.COLOR_PRINCIPAL}; }}
+    .pie-pagina {{ text-align: center; color: {tema.COLOR_TEXTO_SECUNDARIO}; font-size: .82rem; margin-top: 2rem; }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -152,11 +174,10 @@ cod = None if cod_txt == "Automática" else cod_txt
 contenido, nombre = (archivo.getvalue(), archivo.name) if archivo is not None else (None, None)
 
 st.markdown(
-    """
+    f"""
     <div class="encabezado">
-        <h1>📊 Dashboard EDA universal</h1>
-        <p>Carga un archivo, diagnostica su calidad, límpialo paso a paso viendo el código
-        pandas de cada acción y explóralo con filtros, tablas dinámicas y gráficos interactivos.</p>
+        <h1>{tema.ICONO} {tema.TITULO}</h1>
+        <p>{tema.SUBTITULO}</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -333,7 +354,7 @@ with tab_diag:
         if not con_nulos.empty:
             muestra = df.head(400) if len(df) > 400 else df
             matriz = muestra.isna().astype(int).T
-            fig = px.imshow(matriz, aspect="auto", color_continuous_scale=["#eef3fb", "#ec4647"],
+            fig = px.imshow(matriz, aspect="auto", color_continuous_scale=["#eef3fb", graficos.PALETA[-1]],
                             title=f"Mapa de nulos (rojo = vacío, primeras {len(muestra)} filas)",
                             labels=dict(x="fila", y="columna", color="nulo"))
             fig.update_layout(coloraxis_showscale=False)
@@ -1004,8 +1025,4 @@ with tab_export:
     st.markdown("#### Script completo")
     st.code(script, language="python")
 
-st.markdown(
-    "<p style='text-align:center;color:#64748b;font-size:.82rem;margin-top:2rem'>"
-    "Dashboard EDA universal · Streamlit + pandas + Plotly</p>",
-    unsafe_allow_html=True,
-)
+st.markdown(f"<p class='pie-pagina'>{tema.PIE_DE_PAGINA}</p>", unsafe_allow_html=True)

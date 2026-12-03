@@ -7,12 +7,14 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-# Paleta categórica validada para daltonismo (orden fijo: nunca cambiarlo)
-PALETA = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-SECUENCIAL = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
-DIVERGENTE = ["#ec4647", "#f4a3a3", "#efefef", "#9dc8f7", "#257de0"]
+import tema
 
-px.defaults.template = "plotly_white"
+# Los colores se editan en tema.py
+PALETA = list(tema.PALETA)
+SECUENCIAL = list(tema.SECUENCIAL)
+DIVERGENTE = list(tema.DIVERGENTE)
+
+px.defaults.template = "plotly_dark" if tema.MODO_OSCURO else "plotly_white"
 px.defaults.color_discrete_sequence = PALETA
 px.defaults.color_continuous_scale = SECUENCIAL
 
@@ -50,19 +52,19 @@ TIPOS_GRAFICO = [
 def estilo(fig: go.Figure, alto: int = 420) -> go.Figure:
     fig.update_layout(
         height=alto,
-        font=dict(family="Inter, sans-serif", size=13, color="#191919"),
-        title=dict(font=dict(size=16, color="#191919"), x=0, xanchor="left"),
+        font=dict(family=f"{tema.FUENTE}, sans-serif", size=tema.TAMANO_TEXTO_GRAFICOS, color=tema.COLOR_TEXTO),
+        title=dict(font=dict(size=tema.TAMANO_TEXTO_GRAFICOS + 3, color=tema.COLOR_TITULOS), x=0, xanchor="left"),
         margin=dict(l=10, r=10, t=60, b=10),
         legend=dict(title=None, bgcolor="rgba(0,0,0,0)"),
         colorway=PALETA,
-        hoverlabel=dict(bgcolor="white", font_size=13),
+        hoverlabel=dict(bgcolor=tema.COLOR_TARJETAS, font_size=13, font_color=tema.COLOR_TEXTO),
         barcornerradius=4,
         bargap=0.18,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
-    fig.update_xaxes(showgrid=False, linecolor="#d0d0d0", title_font=dict(color="#666666"))
-    fig.update_yaxes(gridcolor="#eeeeee", zeroline=False, title_font=dict(color="#666666"))
+    fig.update_xaxes(showgrid=False, linecolor=tema.COLOR_BORDES, title_font=dict(color=tema.COLOR_TEXTO_SECUNDARIO))
+    fig.update_yaxes(gridcolor=tema.COLOR_BORDES, zeroline=False, title_font=dict(color=tema.COLOR_TEXTO_SECUNDARIO))
     fig.update_traces(selector=dict(type="scatter", mode="lines+markers"), line=dict(width=2), marker=dict(size=8))
     fig.update_traces(selector=dict(type="scatter", mode="lines"), line=dict(width=2))
     return fig
