@@ -1,7 +1,0 @@
-[theme]
-base = "light"
-primaryColor = "#1d4ed8"
-font = "sans serif"
-
-[server]
-maxUploadSize = 200
