@@ -16,20 +16,20 @@ Si algo se daña, vuelve a copiar este archivo desde GitHub.
 # ---------------------------------------------------------------------------
 # 1. TEXTOS DE LA APP
 # ---------------------------------------------------------------------------
-TITULO = "Dashboard EDA universal"
-ICONO = "📊"  # emoji que aparece en el título y en la pestaña del navegador
+TITULO = "Mi análisis de ventas"
+ICONO = "🛒"  # emoji que aparece en el título y en la pestaña del navegador
 SUBTITULO = (
     "Carga un archivo, diagnostica su calidad, límpialo paso a paso viendo el código "
     "pandas de cada acción y explóralo con filtros, tablas dinámicas y gráficos interactivos."
 )
-PIE_DE_PAGINA = "Dashboard EDA universal · Streamlit + pandas + Plotly"
+PIE_DE_PAGINA = "Mi análisis de ventas · Streamlit + pandas + Plotly"
 
 # ---------------------------------------------------------------------------
 # 2. TIPOGRAFÍA
 # ---------------------------------------------------------------------------
 # Nombre de una fuente de Google Fonts (https://fonts.google.com), por ejemplo:
 # "Inter", "Poppins", "Roboto", "Montserrat", "Nunito", "Lato"
-FUENTE = "Inter"
+FUENTE = "Poppins"
 TAMANO_TEXTO_GRAFICOS = 13  # tamaño de letra dentro de los gráficos
 
 # ---------------------------------------------------------------------------
@@ -37,24 +37,24 @@ TAMANO_TEXTO_GRAFICOS = 13  # tamaño de letra dentro de los gráficos
 # ---------------------------------------------------------------------------
 # ¿Tema oscuro? Pon True y cambia también los colores de abajo a tonos oscuros
 # (fondo y tarjetas oscuros, texto y títulos claros).
-MODO_OSCURO = False
+MODO_OSCURO = True
 
-COLOR_FONDO = "#f7f9fc"           # fondo de toda la página
-COLOR_TARJETAS = "#ffffff"        # fondo de métricas, gráficos y barra lateral
-COLOR_BORDES = "#e2e8f0"          # líneas alrededor de las tarjetas
-COLOR_TEXTO = "#1e293b"           # texto normal de toda la app
-COLOR_TITULOS = "#0f172a"         # títulos de cada sección
-COLOR_TEXTO_SECUNDARIO = "#64748b"  # descripciones y textos pequeños
-COLOR_PRINCIPAL = "#1d4ed8"       # botones, pestaña activa y detalles
+COLOR_FONDO = "#101A1B"           # fondo de toda la página
+COLOR_TARJETAS = "#1A2929"        # fondo de métricas, gráficos y barra lateral
+COLOR_BORDES = "#294441"          # líneas alrededor de las tarjetas
+COLOR_TEXTO = "#E2F3EF"           # texto normal de toda la app
+COLOR_TITULOS = "#F0FFFA"         # títulos de cada sección
+COLOR_TEXTO_SECUNDARIO = "#91B8AE"  # descripciones y textos pequeños
+COLOR_PRINCIPAL = "#10B981"       # botones, pestaña activa y detalles
 
 # ---------------------------------------------------------------------------
 # 4. ENCABEZADO (el banner grande de arriba)
 # ---------------------------------------------------------------------------
 # Es un degradado de 3 colores: inicio → centro → final
-ENCABEZADO_COLOR_1 = "#0f172a"
-ENCABEZADO_COLOR_2 = "#1d4ed8"
-ENCABEZADO_COLOR_3 = "#6d28d9"
-ENCABEZADO_COLOR_TEXTO = "#ffffff"
+ENCABEZADO_COLOR_1 = "#064E3B"
+ENCABEZADO_COLOR_2 = "#047F72"
+ENCABEZADO_COLOR_3 = "#0D9488"
+ENCABEZADO_COLOR_TEXTO = "#FFFFFF"
 
 # ---------------------------------------------------------------------------
 # 5. FORMA
@@ -67,10 +67,19 @@ SOMBRAS = True  # True = tarjetas con sombra · False = diseño plano
 # ---------------------------------------------------------------------------
 # Colores para las categorías, en orden (1.ª categoría, 2.ª, 3.ª…).
 # Deja al menos 8 colores y procura que se distingan bien entre sí.
-PALETA = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+PALETA = [
+    "#10B981",  # Verde esmeralda
+    "#22D3EE",  # Turquesa
+    "#F59E0B",  # Ámbar
+    "#A78BFA",  # Violeta
+    "#F472B6",  # Rosa
+    "#60A5FA",  # Azul
+    "#FB7185",  # Coral
+    "#D4D4D8"   # Gris claro
+]
 
 # Escala para valores de menor a mayor (del más claro al más oscuro)
-SECUENCIAL = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+SECUENCIAL = ["#D1FAE5", "#A7F3D0", "#6EE7B7", "#34D399", "#10B981", "#047857", "#064E3B"]
 
 # Escala para correlaciones: negativo → cero → positivo
-DIVERGENTE = ["#ec4647", "#f4a3a3", "#efefef", "#9dc8f7", "#257de0"]
+DIVERGENTE = ["#F87171", "#FCA5A5", "#374151", "#5EEAD4", "#0F766E"]
