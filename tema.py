@@ -16,7 +16,7 @@ Si algo se daña, vuelve a copiar este archivo desde GitHub.
 # ---------------------------------------------------------------------------
 # 1. TEXTOS DE LA APP
 # ---------------------------------------------------------------------------
-TITULO = "analisis 3D art gallery"
+TITULO = "Análisis 3D art gallery"
 ICONO = "🛒"
 SUBTITULO = (
     "Explora el comportamiento de compra, identifica tendencias y descubre "
