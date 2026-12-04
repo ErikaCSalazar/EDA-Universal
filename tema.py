@@ -16,18 +16,18 @@ Si algo se daña, vuelve a copiar este archivo desde GitHub.
 # ---------------------------------------------------------------------------
 # 1. TEXTOS DE LA APP
 # ---------------------------------------------------------------------------
-TITULO = "Mi análisis de ventas"
+TITULO = "analisis 3D art gallery"
 ICONO = "🛒"
 SUBTITULO = (
-    "Carga un archivo, diagnostica su calidad, límpialo paso a paso viendo el código "
-    "pandas de cada acción y explóralo con filtros, tablas dinámicas y gráficos interactivos."
+    "Explora el comportamiento de compra, identifica tendencias y descubre "
+    "información valiosa a través del análisis de datos de 3D Art Gallery."
 )
-PIE_DE_PAGINA = "Mi análisis de ventas · Streamlit + pandas + Plotly"
+PIE_DE_PAGINA = "3D Art Gallery · Análisis de datos · Streamlit + pandas + Plotly"
 
 # ---------------------------------------------------------------------------
 # 2. TIPOGRAFÍA
 # ---------------------------------------------------------------------------
-FUENTE = "Poppins"
+FUENTE = "Inter"
 TAMANO_TEXTO_GRAFICOS = 13
 
 # ---------------------------------------------------------------------------
@@ -35,20 +35,20 @@ TAMANO_TEXTO_GRAFICOS = 13
 # ---------------------------------------------------------------------------
 MODO_OSCURO = True
 
-COLOR_FONDO = "#10191B"
-COLOR_TARJETAS = "#192729"
-COLOR_BORDES = "#294347"
-COLOR_TEXTO = "#E3F5F2"
+COLOR_FONDO = "#171719"
+COLOR_TARJETAS = "#242426"
+COLOR_BORDES = "#414044"
+COLOR_TEXTO = "#F2EFED"
 COLOR_TITULOS = "#FFFFFF"
-COLOR_TEXTO_SECUNDARIO = "#9BBDB8"
-COLOR_PRINCIPAL = "#10B981"
+COLOR_TEXTO_SECUNDARIO = "#B5AAA6"
+COLOR_PRINCIPAL = "#F08080"
 
 # ---------------------------------------------------------------------------
 # 4. ENCABEZADO (el banner grande de arriba)
 # ---------------------------------------------------------------------------
-ENCABEZADO_COLOR_1 = "#064E3B"
-ENCABEZADO_COLOR_2 = "#087F75"
-ENCABEZADO_COLOR_3 = "#0D9488"
+ENCABEZADO_COLOR_1 = "#652F36"
+ENCABEZADO_COLOR_2 = "#A94F59"
+ENCABEZADO_COLOR_3 = "#F08080"
 ENCABEZADO_COLOR_TEXTO = "#FFFFFF"
 
 # ---------------------------------------------------------------------------
@@ -61,16 +61,16 @@ SOMBRAS = True
 # 6. COLORES DE LOS GRÁFICOS
 # ---------------------------------------------------------------------------
 PALETA = [
-    "#10B981",
-    "#22D3EE",
-    "#F59E0B",
+    "#F08080",
+    "#20B2AA",
+    "#E6B566",
     "#A78BFA",
-    "#F472B6",
-    "#60A5FA",
-    "#FB7185",
-    "#E5E7EB"
+    "#6CA6CD",
+    "#D98BA3",
+    "#A3B18A",
+    "#E8E4DF"
 ]
 
-SECUENCIAL = ["#D1FAE5", "#A7F3D0", "#6EE7B7", "#34D399", "#10B981", "#047857", "#064E3B"]
+SECUENCIAL = ["#FCE4E4", "#F8C4C4", "#F4A3A3", "#EF8585", "#E66B70", "#C94F5A", "#8F3545"]
 
-DIVERGENTE = ["#F87171", "#FCA5A5", "#374151", "#5EEAD4", "#0F766E"]
+DIVERGENTE = ["#E76F70", "#F3B2AC", "#414044", "#8BCFC5", "#238F83"]
